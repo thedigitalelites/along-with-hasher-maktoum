@@ -305,7 +305,7 @@
     tl.to('.hero__media', { clipPath: 'inset(0% 0 0 0 round 15px)', duration: 1.6, ease: 'expo.out' }, .6);
     // Hero media scales up to full-bleed on scroll
     gsap.fromTo('.hero__media', { scale: 1 }, {
-      scale: () => document.documentElement.clientWidth / media.offsetWidth,
+      scale: () => Math.min(1.06, document.documentElement.clientWidth / media.offsetWidth),
       ease: 'none', transformOrigin: '50% 0%',
       scrollTrigger: { trigger: '.hero__media', start: 'top 85%', end: 'top top', scrub: true, invalidateOnRefresh: true }
     });

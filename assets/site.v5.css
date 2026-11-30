@@ -1065,3 +1065,28 @@ a[href^="tel:"],a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:in
 .endcap .final__inner{padding-top:84px;padding-bottom:22px}
 .pk__body .pk__price + .pk__cta{margin-top:auto}
 .pk__body{gap:6px}.pk__price{margin-bottom:12px}
+
+/* =====================================================================
+   v6 — 50px between sections · titles get breathing room · hero video never covers the facts
+   ===================================================================== */
+:root{--sec-y:25px}                                   /* 25px bottom + 25px top = 50px between sections */
+@media (max-width:760px){:root{--sec-y:22px}}
+.facts{padding-top:calc(2.4vw + 30px);padding-bottom:var(--sec-y);gap:clamp(12px,1.3vw,20px)}   /* room for the video's small scroll zoom */
+.hero__media-wrap{padding-top:clamp(24px,2.6vw,38px)}
+.hero__title,.hero .display{margin-bottom:clamp(14px,1.6vw,24px)}
+.hero__sub,.hero .lead{margin-bottom:clamp(20px,2vw,30px)}
+.section-index{display:block;margin-bottom:clamp(10px,1.1vw,16px)}
+.section-head{margin-bottom:clamp(28px,3vw,44px)}
+.section-head .lead,.packs__head .section-index{margin-top:clamp(10px,1.1vw,16px)}
+.display .line + .line{margin-top:.04em}
+.packs__head{margin-bottom:clamp(22px,2.4vw,34px)}
+.packs__foot{margin-top:clamp(18px,2vw,28px)}
+.meet__copy .display{margin-bottom:clamp(16px,1.6vw,26px)}
+.meet__details{margin-top:clamp(18px,1.8vw,28px);padding-top:clamp(16px,1.5vw,22px)}
+.meet__actions{margin-top:clamp(18px,1.8vw,28px)}
+.why__row{padding:clamp(14px,1.5vw,22px) 0}
+.faq__q{padding:clamp(13px,1.2vw,18px) 0}
+.grid{row-gap:clamp(28px,3vw,44px)}
+.final__inner .display{margin-bottom:clamp(18px,2vw,28px)}
+.hero--page{padding-bottom:clamp(36px,4vw,56px)}
+@media (max-width:760px){.facts{padding-top:calc(2.4vw + 22px)}.section-head{margin-bottom:24px}}
