@@ -1105,3 +1105,7 @@ a[href^="tel:"],a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:in
   .footer__cols{gap:20px 18px;padding-bottom:20px}
   .footer__links{row-gap:8px}.contact{gap:10px}
 }
+
+/* v6.2 — hero video widens to full screen on scroll (width tween; must not be shrunk by the flex wrapper) */
+.hero__media{flex:none;max-width:none;margin-inline:auto}
+.hero__media-wrap{overflow:visible}

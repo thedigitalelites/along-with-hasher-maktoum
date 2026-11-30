@@ -303,10 +303,12 @@
   }
   if (media) {
     tl.to('.hero__media', { clipPath: 'inset(0% 0 0 0 round 15px)', duration: 1.6, ease: 'expo.out' }, .6);
-    // Hero media scales up to full-bleed on scroll
-    gsap.fromTo('.hero__media', { scale: 1 }, {
-      scale: () => Math.min(1.06, document.documentElement.clientWidth / media.offsetWidth),
-      ease: 'none', transformOrigin: '50% 0%',
+    // Hero media grows to full width on scroll (width only — height stays put, so it never covers the text below)
+    const startW = () => window.innerWidth <= 760 ? window.innerWidth - 40 : window.innerWidth * 0.8;
+    const startH = () => window.innerWidth <= 760 ? startW() * 1.25 : startW() / 2;
+    gsap.fromTo('.hero__media', { width: () => startW(), height: () => startH() }, {
+      width: () => window.innerWidth, height: () => startH(),
+      ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: '.hero__media', start: 'top 85%', end: 'top top', scrub: true, invalidateOnRefresh: true }
     });
   }
