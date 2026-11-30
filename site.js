@@ -14,14 +14,15 @@
   const page    = document.body.dataset.page || 'home';
   const header  = $('#header'), menu = $('#menu'), openBtn = $('#menuOpen'), closeBtn = $('#menuClose');
   const floatCta = $('#floatCta'), toastEl = $('#toast');
+  const T = s => (window.TBH_I18N ? TBH_I18N.t(s) : s);   // EN/AR strings (see i18n.js)
 
   const yearEl = $('#year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---- Theme toggle (saved choice; follows system until the user picks) ---- */
   (function(){
     const btn = $('#themeToggle'), root = document.documentElement; if (!btn) return;
-    const label = () => btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-    label();
+    const label = () => btn.setAttribute('aria-label', T(root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'));
+    label(); document.addEventListener('tbh:lang', label);
     function apply(t, save){
       root.classList.add('theme-switching');
       root.setAttribute('data-theme', t); label();
@@ -38,7 +39,7 @@
 
   /* ---- Toast ---- */
   let tt;
-  function toast(msg){ if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('is-on'), 3200); }
+  function toast(msg){ if (!toastEl) return; toastEl.textContent = T(msg); toastEl.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('is-on'), 3200); }
   $$('[data-toast]').forEach(b => b.addEventListener('click', () => toast(b.dataset.toast)));
 
   /* ---- Smooth scroll (Lenis) ---- */
@@ -106,10 +107,10 @@
 
   /* ---- Header scrim, floating CTA, active link ---- */
   const navLinks = $$('.nav__link[data-nav]');
-  const spyIds = ['home','meet-hasher','destinations','packages','why'];
+  const spyIds = ['home','about-me','destinations','packages','why'];
   const spy = page === 'home' ? spyIds.map(id => document.getElementById(id)).filter(Boolean) : [];
   const footerEl = $('#contact');
-  const staticNav = { destination: 'destinations', book: 'book' }[page];
+  const staticNav = { destination: 'destinations', book: 'book', packages: 'packages' }[page];
   navLinks.forEach(l => { if (staticNav && l.dataset.nav === staticNav) l.setAttribute('aria-current', 'page'); });
   function onScroll(y){
     if (header) header.classList.toggle('is-scrolled', y > 40);
@@ -206,9 +207,9 @@
     $$('[data-solo-rate]').forEach(el => {
       const v = SOLO_AED[el.dataset.soloRate];
       el.classList.toggle('is-request', v == null);
-      el.textContent = v == null ? 'To be confirmed' : money(v);
+      el.textContent = v == null ? T('To be confirmed') : money(v);
     });
-    $$('[data-cur-note]').forEach(n => n.textContent = currency === 'AED' ? 'Prices in UAE dirhams (AED).' : 'Approximate conversion from AED.');
+    $$('[data-cur-note]').forEach(n => n.textContent = T(currency === 'AED' ? 'Prices in UAE dirhams (AED).' : 'Approximate conversion from AED.'));
     $$('[data-cur-switch] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === currency)));
     priceListeners.forEach(fn => fn());
   }
@@ -220,7 +221,7 @@
     });
   });
   renderPrices();
-  window.TBH = { GROUP_AED, SOLO_AED, money, onPrices: fn => priceListeners.push(fn), toast, lenis };
+  window.TBH = { GROUP_AED, SOLO_AED, money, onPrices: fn => priceListeners.push(fn), toast, lenis, T };
 
   /* ---- Custom cursor (fine pointers, motion allowed) ---- */
   if (fine && !reduce) {
@@ -240,10 +241,48 @@
   }
 
   /* ---- Scroll-highlighted words ---- */
-  $$('.hl').forEach(el => {
+  function wrapHl(el){
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
     if (!hasGsap || reduce) $$('.w', el).forEach(w => w.classList.add('on'));
-  });
+  }
+  $$('.hl').forEach(wrapHl);
+  window.TBH.wrapHl = wrapHl;
+  window.TBH.renderPrices = renderPrices;
+
+  /* ---- Packages carousel (home): arrows, drag, progress bar. RTL-aware ---- */
+  (function(){
+    const vp = $('#packsViewport'); if (!vp) return;
+    const prev = $('#packsPrev'), next = $('#packsNext'), bar = $('#packsBar');
+    const sign = () => getComputedStyle(vp).direction === 'rtl' ? -1 : 1;
+    const step = () => { const c = vp.querySelector('.pk'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(vp.firstElementChild).columnGap || 16) : vp.clientWidth; };
+    const pos = () => Math.abs(vp.scrollLeft);           // distance scrolled from the start edge (works for ltr and rtl)
+    const max = () => vp.scrollWidth - vp.clientWidth;
+    function update(){
+      const m = max(), p = pos();
+      if (prev) prev.disabled = p <= 2;
+      if (next) next.disabled = p >= m - 2;
+      if (bar){ const w = Math.min(1, vp.clientWidth / vp.scrollWidth); const i = bar.firstElementChild;
+        i.style.setProperty('--w', (w * 100) + '%');
+        i.style.setProperty('--x', ((m > 0 ? p / m : 0) * (1 / w - 1) * 100 * (sign() === -1 ? -1 : 1)) + '%'); }
+    }
+    const go = dir => vp.scrollBy({ left: dir * sign() * step(), behavior: reduce ? 'auto' : 'smooth' });
+    prev && prev.addEventListener('click', () => go(-1));
+    next && next.addEventListener('click', () => go(1));
+    vp.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    vp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(sign()); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-sign()); }
+    });
+    // mouse drag (touch uses native swipe)
+    let down = false, sx = 0, sl = 0, moved = false;
+    vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = vp.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; vp.style.scrollSnapType = 'none'; vp.style.cursor = 'grabbing'; } if (moved) vp.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; vp.style.cursor = ''; if (moved) { vp.style.scrollSnapType = ''; } });
+    vp.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    window.TBH.carouselUpdate = update;
+    update(); addEventListener('load', update);
+  })();
 
   /* =====================================================================
      SCROLL ANIMATIONS (GSAP + ScrollTrigger)
@@ -282,9 +321,8 @@
   });
   // Scroll-controlled word highlight
   gsap.utils.toArray('.hl').forEach(el => {
-    const words = $$('.w', el);
     ScrollTrigger.create({ trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: true,
-      onUpdate: self => { const n = Math.round(self.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); } });
+      onUpdate: self => { const words = $$('.w', el); const n = Math.round(self.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); } });
   });
   // Image zoom 1.08 → 1 as cards enter
   gsap.utils.toArray('[data-zoom] > img').forEach(s => {
@@ -295,7 +333,6 @@
     gsap.fromTo(s, { yPercent: -6, scale: 1.12 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: s.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   // Closing card scales 0.95 → 1
-  if ($('.final__card')) gsap.fromTo('.final__card', { scale: .95 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'center center', scrub: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
