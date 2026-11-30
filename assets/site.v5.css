@@ -1109,3 +1109,67 @@ a[href^="tel:"],a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:in
 /* v6.2 — hero video widens to full screen on scroll (width tween; must not be shrunk by the flex wrapper) */
 .hero__media{flex:none;max-width:none;margin-inline:auto}
 .hero__media-wrap{overflow:visible}
+
+/* v6.3 — menu centred in the header · slightly smaller flag · roomier language button + dropdown */
+@media (min-width:1280px){
+  .nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+  .nav > .logo{justify-self:start}
+  .nav__menu{margin-inline-start:0;justify-self:center}
+  .nav__tools{margin-inline-start:0;justify-self:end}
+}
+.lang__flag{width:22px;height:22px}
+.lang__cur{height:42px;gap:10px;padding:5px 16px 5px 9px;font-size:13px}
+.lang__list{inset-block-start:calc(100% + 10px);padding:8px;border-radius:20px}
+.lang__list li + li{margin-top:4px}
+.lang__opt{gap:12px;padding:9px 20px 9px 10px;font-size:14px}
+.lang__opt[lang="ar"],.lang__opt[lang="ar"] .lang__name{font-size:15px}
+@media (max-width:480px){.lang__cur{padding:5px 11px 5px 9px;gap:7px}.lang__flag{width:21px;height:21px}}
+
+/* v6.4 — language button stays fully round (pill), including its focus ring */
+.lang__cur,.lang__opt{border-radius:999px}
+.lang__cur:focus,.lang__opt:focus{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.lang__cur:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px;border-radius:999px}
+.lang__opt:focus-visible{outline:2px solid var(--c-accent);outline-offset:-2px;border-radius:999px}
+[data-theme="light"] .lang__cur:focus{box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.lang.is-open .lang__cur,.lang__cur:hover{box-shadow:inset 0 0 0 1px var(--c-accent)}
+.lang,[data-theme="light"] .lang{box-shadow:none;border-radius:999px;padding:0}   /* removes the square outline around the round button */
+
+/* =====================================================================
+   v7 — Book Now button · Contact page · 3-image galleries
+   ===================================================================== */
+.nav__book{height:42px;padding:0 22px;font-size:19px;flex:none;white-space:nowrap}
+@media (max-width:760px){.nav__book{display:none}}      /* Book Now stays in the full-screen menu on phones */
+
+.contact-page{padding-bottom:var(--sec-y)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:start}
+.cform__title{font-family:var(--f-display);font-weight:600;text-transform:uppercase;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.05;margin-bottom:clamp(16px,1.8vw,26px)}
+.cform .fields{gap:14px}
+.cform .field select{width:100%;background:transparent;color:inherit;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;appearance:none;-webkit-appearance:none;transition:border-color .3s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23aaa' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px}
+html[dir="rtl"] .cform .field select{background-position:left 14px center}
+.cform .field select option{color:#111;background:#fff}
+.cform .field select:focus{outline:none;border-color:var(--c-accent)}
+.cform .field textarea{resize:vertical;min-height:140px}
+.cform .field [aria-invalid="true"]{border-color:#ff6b5e}
+.cform__status{min-height:1.4em;margin-top:14px;font-size:14px}
+.cform__status[data-kind="error"]{color:#ff8a7e}
+.cform__status[data-kind="ok"]{color:var(--c-accent)}
+[data-theme="light"] .cform__status[data-kind="ok"]{color:var(--c-accent-ink)}
+.cform__foot{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:6px}
+.cform__foot small{font-size:12.5px;color:var(--c-text);max-width:34ch;line-height:1.5}
+.cform__foot .pill[disabled]{opacity:.6;pointer-events:none}
+.cinfo__list{display:grid;gap:clamp(16px,1.8vw,24px);list-style:none;padding:0;margin:0 0 clamp(22px,2.4vw,34px)}
+.cinfo__list li{display:flex;align-items:center;gap:16px}
+.cinfo__ico{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--c-line);color:var(--c-accent)}
+[data-theme="light"] .cinfo__ico{color:var(--c-accent-ink)}
+.cinfo__ico svg{width:22px;height:22px}
+.cinfo__k{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-text);margin-bottom:4px}
+.cinfo__v{display:block;font-size:16px;overflow-wrap:anywhere}
+.cinfo__social{padding-top:clamp(18px,2vw,26px);border-top:1px solid var(--c-line)}
+.cinfo__social .cinfo__k{margin-bottom:12px}
+a.cinfo__v[href^="tel:"],a.cinfo__v[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .cinfo__v[href^="tel:"],html[dir="rtl"] .cinfo__v[href^="mailto:"]{text-align:right}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.cform .fields{grid-template-columns:1fr}}
+.cform__note{font-size:12.5px;color:var(--c-text);line-height:1.5;max-width:36ch}
+.cform__note small{font-size:inherit}.cform__note a{color:var(--c-white)}

@@ -107,10 +107,10 @@
 
   /* ---- Header scrim, floating CTA, active link ---- */
   const navLinks = $$('.nav__link[data-nav]');
-  const spyIds = ['home','destinations','packages','about-me','why'];
+  const spyIds = ['home','about-me','destinations','packages'];
   const spy = page === 'home' ? spyIds.map(id => document.getElementById(id)).filter(Boolean) : [];
   const footerEl = $('#contact');
-  const staticNav = { destination: 'destinations', book: 'book', packages: 'packages' }[page];
+  const staticNav = { destination: 'destinations', book: 'book', packages: 'packages', contact: 'contact' }[page];
   navLinks.forEach(l => { if (staticNav && l.dataset.nav === staticNav) l.setAttribute('aria-current', 'page'); });
   function onScroll(y){
     if (header) header.classList.toggle('is-scrolled', y > 40);
