@@ -76,7 +76,7 @@
     lang = l;
     root.setAttribute('lang', l); root.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); root.dataset.lang = l;
     entries.forEach(e => { const ar = l === 'ar' ? DICT[e.key] : undefined; put(e, ar === undefined ? null : ar); });
-    document.querySelectorAll('[data-lang-switch] [data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    syncSwitch(l);
     window.TBH_I18N.lang = l;
     if (window.TBH && TBH.renderPrices) TBH.renderPrices();
     listeners.forEach(fn => { try { fn(l); } catch (err) {} });
@@ -97,10 +97,27 @@
     set, entries, DICT
   };
 
-  document.querySelectorAll('[data-lang-switch] [data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+  // ---- language dropdown (flag + name) ----
+  function syncSwitch(l){
+    document.querySelectorAll('[data-lang-switch]').forEach(w => {
+      w.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === l; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
+      const opt = w.querySelector('[data-lang="' + l + '"]'), fl = w.querySelector('[data-cur-flag]'), nm = w.querySelector('[data-cur-name]');
+      if (opt && fl && nm) { fl.innerHTML = opt.querySelector('.lang__flag').innerHTML; nm.textContent = opt.querySelector('.lang__name').textContent; }
+    });
+  }
+  function closeDrop(w){ const b = w.querySelector('.lang__cur'), ls = w.querySelector('.lang__list'); if (!ls) return; ls.hidden = true; b.setAttribute('aria-expanded', 'false'); w.classList.remove('is-open'); }
+  document.querySelectorAll('[data-lang-switch]').forEach(w => {
+    const btn = w.querySelector('.lang__cur'), ls = w.querySelector('.lang__list');
+    if (btn && ls) {
+      btn.addEventListener('click', e => { e.stopPropagation(); const open = ls.hidden; ls.hidden = !open; btn.setAttribute('aria-expanded', String(open)); w.classList.toggle('is-open', open); });
+      w.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrop(w); btn.focus(); } });
+    }
+    w.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.lang); closeDrop(w); }));
+  });
+  document.addEventListener('click', e => document.querySelectorAll('[data-lang-switch].is-open').forEach(w => { if (!w.contains(e.target)) closeDrop(w); }));
   build();                                    // snapshot the English DOM now (before site.js wraps words etc.)
   // initial state
   if (lang === 'ar') apply('ar');
-  else { document.querySelectorAll('[data-lang-switch] [data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en'))); }
+  else syncSwitch('en');
   root.classList.remove('i18n-wait');
 })();
