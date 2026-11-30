@@ -38,14 +38,14 @@
     <a class="logo" href="#home" aria-label="Along with Hasher Maktoum, home"><span class="logo__caps" aria-hidden="true">Along&nbsp;with</span><span class="logo__script" aria-hidden="true">Hasher Maktoum</span></a>
     <div class="nav__menu">
       <a class="nav__link u-link" data-nav="home" href="#home">Home</a>
+      <a class="nav__link u-link" data-nav="about-me" href="#about-me">About Me</a>
       <a class="nav__link u-link" data-nav="destinations" href="#destinations">Destinations</a>
       <a class="nav__link u-link" data-nav="packages" href="packages.html">Packages</a>
-      <a class="nav__link u-link" data-nav="about-me" href="#about-me">About Me</a>
-      <a class="nav__link u-link" data-nav="why" href="#why">Why Me</a>
-      <a class="nav__link u-link" data-nav="book" href="book.html">Book Now</a>
+      <a class="nav__link u-link" data-nav="contact" href="contact.html">Contact</a>
     </div>
     <div class="nav__tools">
       <div class="lang" data-lang-switch data-no-i18n><button type="button" class="lang__cur" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList" aria-label="Language / اللغة"><span class="lang__flag" data-cur-flag><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lang__name" data-cur-name>English</span><svg class="lang__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="lang__list" id="langList" role="listbox" aria-label="Language" hidden><li role="none"><button type="button" role="option" class="lang__opt" data-lang="en" lang="en" aria-pressed="true" aria-selected="true"><span class="lang__flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lang__name">English</span></button></li><li role="none"><button type="button" role="option" class="lang__opt" data-lang="ar" lang="ar" aria-pressed="false" aria-selected="false"><span class="lang__flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="10" fill="#00732F"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#000"/><rect width="16" height="30" fill="#EF3340"/></svg></span><span class="lang__name">العربية</span></button></li></ul></div>
+      <a class="pill nav__book" href="book.html" data-cursor="Book">Book Now</a>
       <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span>Menu</span><span class="menu-btn__icon" aria-hidden="true"></span></button>
     </div>
   </nav>
@@ -63,10 +63,10 @@
   </div>
   <ul class="menu__list">
     <li><a href="#home"><span>Home</span></a></li>
+    <li><a href="#about-me"><span>About Me</span></a></li>
     <li><a href="#destinations"><span>Destinations</span></a></li>
     <li><a href="packages.html"><span>Packages</span></a></li>
-    <li><a href="#about-me"><span>About Me</span></a></li>
-    <li><a href="#why"><span>Why Me</span></a></li>
+    <li><a href="contact.html"><span>Contact</span></a></li>
     <li><a href="book.html"><span>Book Now</span></a></li>
   </ul>
   <div class="menu__foot"><span>Abu Dhabi, UAE · Private cultural tours</span><a class="pill" href="book.html">Book a Private Tour</a></div>
@@ -107,10 +107,35 @@
 
 
 <!-- =================== DESTINATIONS =================== -->
+<section class="section" id="about-me" aria-labelledby="meetTitle">
+  <div class="meet">
+    <figure class="meet__portrait media" data-zoom>
+      <img src="./hasher-portrait.webp" alt="Hasher Maktoum, Emirati presenter and cultural storyteller" loading="lazy" decoding="async" style="object-position:50% 20%">
+    </figure>
+    <div class="meet__copy">
+      <span class="section-index" data-fade>01 — Your guide</span>
+      <h2 class="display h-lg" id="meetTitle"><span class="line"><span class="line__in">About Me</span></span></h2>
+      <p class="meet__statement hl">An Emirati cultural storyteller and your personal host in Abu Dhabi. Discover the stories behind the city’s heritage and landmarks through privately arranged outings.</p>
+      <dl class="meet__details" data-fade>
+        <div><dt>Role</dt><dd>Private cultural guide &amp; ambassador</dd></div>
+        <div><dt>Based in</dt><dd>Abu Dhabi, UAE</dd></div>
+        <div><dt>Background</dt><dd>Presenter &amp; voice-over artist</dd></div>
+        <div><dt>Voice-over languages</dt><dd>English · Arabic · Emirati Arabic</dd></div>
+      </dl>
+      <p class="lead" style="margin-top:22px;font-size:15px" data-fade>Beyond private guiding, Hasher is an Emirati presenter, actor and voice-over artist with a professional background in cultural storytelling and on-camera communication.</p>
+      <div class="meet__actions" data-fade>
+        <a class="pill" href="book.html">Book with Hasher</a>
+        <button class="pill pill--ghost" type="button" data-toast="Hasher’s welcome video will play here once the client supplies it.">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg> Welcome video</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="destinations" aria-labelledby="destTitle">
   <div class="section-head">
     <div>
-      <span class="section-index" data-fade>01 — Discover Abu Dhabi</span>
+      <span class="section-index" data-fade>02 — Discover Abu Dhabi</span>
       <h2 class="display h-lg" id="destTitle"><span class="line"><span class="line__in">Three destinations.</span></span><span class="line"><span class="line__in">Your private journey.</span></span></h2>
     </div>
     <p class="lead" data-fade>At launch, these three cultural landmarks form the destination options. The preferred visits and dates are arranged individually with Hasher across your stay.</p>
@@ -143,7 +168,7 @@
 <section class="section packs" id="packages" aria-labelledby="expTitle">
   <div class="packs__head">
     <div>
-      <span class="section-index" data-fade>02 — Private cultural outings</span>
+      <span class="section-index" data-fade>03 — Private cultural outings</span>
       <h2 class="display h-md" id="expTitle"><span class="line"><span class="line__in">Your stay. Your experience.</span></span></h2>
     </div>
     <div class="packs__ctrl" data-fade>
@@ -203,30 +228,6 @@
   </div>
 </section>
 
-<section class="section" id="about-me" aria-labelledby="meetTitle">
-  <div class="meet">
-    <figure class="meet__portrait media" data-zoom>
-      <img src="./hasher-portrait.webp" alt="Hasher Maktoum, Emirati presenter and cultural storyteller" loading="lazy" decoding="async" style="object-position:50% 20%">
-    </figure>
-    <div class="meet__copy">
-      <span class="section-index" data-fade>03 — Your guide</span>
-      <h2 class="display h-lg" id="meetTitle"><span class="line"><span class="line__in">About Me</span></span></h2>
-      <p class="meet__statement hl">An Emirati cultural storyteller and your personal host in Abu Dhabi. Discover the stories behind the city’s heritage and landmarks through privately arranged outings.</p>
-      <dl class="meet__details" data-fade>
-        <div><dt>Role</dt><dd>Private cultural guide &amp; ambassador</dd></div>
-        <div><dt>Based in</dt><dd>Abu Dhabi, UAE</dd></div>
-        <div><dt>Background</dt><dd>Presenter &amp; voice-over artist</dd></div>
-        <div><dt>Voice-over languages</dt><dd>English · Arabic · Emirati Arabic</dd></div>
-      </dl>
-      <p class="lead" style="margin-top:22px;font-size:15px" data-fade>Beyond private guiding, Hasher is an Emirati presenter, actor and voice-over artist with a professional background in cultural storytelling and on-camera communication.</p>
-      <div class="meet__actions" data-fade>
-        <a class="pill" href="book.html">Book with Hasher</a>
-        <button class="pill pill--ghost" type="button" data-toast="Hasher’s welcome video will play here once the client supplies it.">
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg> Welcome video</button>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section" id="why" aria-labelledby="whyTitle">
   <div class="section-head">
@@ -294,10 +295,10 @@
       <h4>Quick links</h4>
       <ul class="footer__links">
         <li><a class="u-link" href="#home">Home</a></li>
+        <li><a class="u-link" href="#about-me">About Me</a></li>
         <li><a class="u-link" href="#destinations">Destinations</a></li>
         <li><a class="u-link" href="packages.html">Packages</a></li>
-        <li><a class="u-link" href="#about-me">About Me</a></li>
-        <li><a class="u-link" href="#why">Why Me</a></li>
+        <li><a class="u-link" href="contact.html">Contact</a></li>
         <li><a class="u-link" href="book.html">Book Now</a></li>
       </ul>
     </nav>
