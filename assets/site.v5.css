@@ -1069,8 +1069,8 @@ a[href^="tel:"],a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:in
 /* =====================================================================
    v6 — 50px between sections · titles get breathing room · hero video never covers the facts
    ===================================================================== */
-:root{--sec-y:25px}                                   /* 25px bottom + 25px top = 50px between sections */
-@media (max-width:760px){:root{--sec-y:22px}}
+:root{--sec-y:46px}                                   /* 46px + 46px = ~92px between sections */
+@media (max-width:760px){:root{--sec-y:34px}}
 .facts{padding-top:calc(2.4vw + 30px);padding-bottom:var(--sec-y);gap:clamp(12px,1.3vw,20px)}   /* room for the video's small scroll zoom */
 .hero__media-wrap{padding-top:clamp(24px,2.6vw,38px)}
 .hero__title,.hero .display{margin-bottom:clamp(14px,1.6vw,24px)}
@@ -1090,3 +1090,18 @@ a[href^="tel:"],a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:in
 .final__inner .display{margin-bottom:clamp(18px,2vw,28px)}
 .hero--page{padding-bottom:clamp(36px,4vw,56px)}
 @media (max-width:760px){.facts{padding-top:calc(2.4vw + 22px)}.section-head{margin-bottom:24px}}
+
+/* v6.1 — a little more air inside the footer (CTA + footer still fit one screen) */
+.footer{padding:clamp(30px,3vw,46px) var(--pad-x-wide) 18px}
+.footer__cols{padding-bottom:clamp(22px,2.2vw,32px)}
+.footer__links{row-gap:10px}
+.contact{gap:12px}
+.footer__col h4{margin-bottom:clamp(12px,1.2vw,18px)}
+.footer__col .socials{margin-top:14px}
+.footer__col .logo{margin-bottom:14px}
+.footer__bottom{padding-top:16px}
+@media (max-width:760px){
+  .footer{padding:28px 20px 18px}
+  .footer__cols{gap:20px 18px;padding-bottom:20px}
+  .footer__links{row-gap:8px}.contact{gap:10px}
+}
