@@ -5,15 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <script>
-/* Language: saved choice (or ?lang=ar) → <html lang dir> before paint */
-(function(){var l="en",d=document.documentElement;try{var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1],s=localStorage.getItem("tbh-lang");l=q||(s==="ar"?"ar":"en");if(q)localStorage.setItem("tbh-lang",q)}catch(e){}d.setAttribute("lang",l);d.setAttribute("dir",l==="ar"?"rtl":"ltr");if(l==="ar"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}})();
-</script>
-<script>
 /* Theme: saved choice first, else system preference (runs before paint to avoid a flash) */
 (function(){
   var t = null;
   try { t = localStorage.getItem('tbh-theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  if (t !== 'light' && t !== 'dark') t = 'light';
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
@@ -30,8 +26,8 @@
 <link rel="stylesheet" href="./assets/site.v5.css">
 </head>
 <body data-page="destination">
-<a class="skip" href="#main">Skip to content</a>
 <div class="cursor" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="header" id="header">
   <nav class="nav" aria-label="Primary">
@@ -44,13 +40,12 @@
       <a class="nav__link u-link" data-nav="contact" href="contact.html">Contact</a>
     </div>
     <div class="nav__tools">
-      <div class="lang" data-lang-switch data-no-i18n><button type="button" class="lang__cur" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList" aria-label="Language / اللغة"><span class="lang__flag" data-cur-flag><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lang__name" data-cur-name>English</span><svg class="lang__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="lang__list" id="langList" role="listbox" aria-label="Language" hidden><li role="none"><button type="button" role="option" class="lang__opt" data-lang="en" lang="en" aria-pressed="true" aria-selected="true"><span class="lang__flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lang__name">English</span></button></li><li role="none"><button type="button" role="option" class="lang__opt" data-lang="ar" lang="ar" aria-pressed="false" aria-selected="false"><span class="lang__flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="10" fill="#00732F"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#000"/><rect width="16" height="30" fill="#EF3340"/></svg></span><span class="lang__name">العربية</span></button></li></ul></div>
-      <a class="pill nav__book" href="book.html" data-cursor="Book">Book Now</a>
+            <a class="pill nav__book" href="book.html">Book Now</a>
       <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu"><span>Menu</span><span class="menu-btn__icon" aria-hidden="true"></span></button>
     </div>
   </nav>
 </header>
-<div class="float-cta" id="floatCta"><a class="pill" href="book.html?dest=founder" data-cursor="Book">Book a Private Tour</a></div>
+<div class="float-cta" id="floatCta"><a class="pill" href="book.html?dest=founder">Book a Private Tour</a></div>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
   <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
   <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -113,7 +108,6 @@
   <div class="hl-cards"><article class="hl-card" data-fade><span class="hl-card__n">01</span><h3>The Constellation</h3><p>The centrepiece, created by artist Ralph Helmick: 1,327 geometric shapes hung from 1,110 cables that come together as a three-dimensional portrait as you move around it.</p></article><article class="hl-card" data-fade><span class="hl-card__n">02</span><h3>Gardens of native plants</h3><p>The grounds are planted with trees and plants from the UAE, reflecting Sheikh Zayed’s love of nature and the land.</p></article><article class="hl-card" data-fade><span class="hl-card__n">03</span><h3>Visitor centre</h3><p>An exhibition space that introduces his life, values and legacy before or after you see the artwork.</p></article><article class="hl-card" data-fade><span class="hl-card__n">04</span><h3>Walkway and skyline</h3><p>A walkway around the pavilion offers views of the artwork and of the Abu Dhabi skyline.</p></article></div>
 </section>
 <section class="section" style="padding-top:0" aria-label="Photo gallery">
-  <div class="gal"><figure class="media" data-zoom data-fade><img src="./founders-detail-artwork.jpg" alt="The Constellation artwork inside the memorial pavilion" loading="lazy" decoding="async"></figure><figure class="media" data-zoom data-fade><img src="./founders-detail-skyline.jpg" alt="Gardens and the Abu Dhabi skyline beside the memorial" loading="lazy" decoding="async"></figure><figure class="media" data-zoom data-fade><img src="./founders-memorial.jpg" alt="The Founder’s Memorial, Abu Dhabi" style="object-position:70% 50%" loading="lazy" decoding="async"></figure></div>
 </section>
 <section class="section" style="padding-top:0" aria-labelledby="visitTitle">
   <div class="visit" data-fade>
@@ -122,7 +116,7 @@
       <p>Visits are private and personally hosted. Choose one, two or three outings and tell Hasher which places you prefer.</p>
       <a class="pill" href="book.html?dest=founder">Book this destination</a>
     </div>
-    <dl class="visit__rows"><div class="visit__row"><dt>Group</dt><dd>One private group per day · 2–4 guests (solo travellers welcome)</dd></div><div class="visit__row"><dt>Tickets</dt><dd>Admission tickets, where required, are paid by Hasher</dd></div><div class="visit__row"><dt>Getting there</dt><dd>Pick-up option, or meet Hasher at the destination</dd></div><div class="visit__row"><dt>Dates</dt><dd>Agreed personally with Hasher; multiple outings take place on separate days</dd></div></dl>
+    <dl class="visit__rows"><div class="visit__row"><dt>Group</dt><dd>One private group per day · 2–4 guests (solo bookings are exclusive to one guest)</dd></div><div class="visit__row"><dt>Tickets</dt><dd>Admission tickets, where required, are paid by Hasher</dd></div><div class="visit__row"><dt>Getting there</dt><dd>Pick-up option, or meet Hasher at the destination</dd></div><div class="visit__row"><dt>Dates</dt><dd>Agreed personally with Hasher; multiple outings take place on separate days</dd></div></dl>
   </div>
 </section>
 <section class="section" style="padding-top:0" aria-labelledby="moreTitle">
@@ -134,14 +128,14 @@
     <a class="pill pill--ghost" href="index.html#destinations">All destinations</a>
   </div>
   <div class="dgrid dgrid--two">
-    <a class="dcard" href="sheikh-zayed-grand-mosque.html" data-fade data-cursor="Explore" aria-label="Sheikh Zayed Grand Mosque — explore this destination">
+    <a class="dcard" data-cursor="Explore" href="sheikh-zayed-grand-mosque.html" data-fade aria-label="Sheikh Zayed Grand Mosque — explore this destination">
       <span class="dcard__media media"><img src="./sheikh-zayed-grand-mosque.jpg" alt="Aerial view of Sheikh Zayed Grand Mosque, Abu Dhabi" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
       <span class="dcard__num">02</span>
       <h3 class="dcard__title">Sheikh Zayed<br>Grand Mosque</h3>
       <p class="dcard__text">Explore white marble domes, graceful arches and Islamic craftsmanship while learning about the stories behind the landmark.</p>
       <span class="dcard__more">Explore <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
     </a>
-    <a class="dcard" href="qasr-al-watan.html" data-fade data-cursor="Explore" aria-label="Qasr Al Watan — explore this destination">
+    <a class="dcard" data-cursor="Explore" href="qasr-al-watan.html" data-fade aria-label="Qasr Al Watan — explore this destination">
       <span class="dcard__media media"><img src="./qasr-al-watan.jpg" alt="Qasr Al Watan palace in Abu Dhabi" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
       <span class="dcard__num">03</span>
       <h3 class="dcard__title">Qasr<br>Al Watan</h3>
@@ -207,8 +201,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="./assets/i18n-ar.v5.js"></script>
-<script src="./assets/i18n.v5.js"></script>
 <script src="./assets/site.v5.js"></script>
 </body>
 </html>
