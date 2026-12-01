@@ -234,7 +234,7 @@
       (function loop(){ cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); })();
       document.addEventListener('mouseover', e => {
         /* Buttons: no cursor circle on hover/click (client request) */
-        const btn = e.target.closest('.pill,button,.chip,.cal__day,.packs__arrow,.theme-toggle,input,select,textarea');
+        const btn = e.target.closest('.dcard,.dest__item,[data-cursor],.pill,button,[role=button],[role=tab],summary,.chip,.choice,label,.cal__day,.packs__arrow,.theme-toggle,.skip,a[href*="book.html"]:not(.dcard):not(.dest__item),input,select,textarea');
         c.classList.toggle('is-off', !!btn);
         if (btn) { c.classList.remove('is-label','is-link'); return; }
         const lab = e.target.closest('[data-cursor]'); const link = e.target.closest('a,button,label,input,[role="tab"]');
