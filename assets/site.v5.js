@@ -233,6 +233,10 @@
       document.addEventListener('mouseleave', () => c.classList.remove('is-on'));
       (function loop(){ cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); })();
       document.addEventListener('mouseover', e => {
+        /* Buttons: no cursor circle on hover/click (client request) */
+        const btn = e.target.closest('.pill,button,.chip,.cal__day,.packs__arrow,.theme-toggle,input,select,textarea');
+        c.classList.toggle('is-off', !!btn);
+        if (btn) { c.classList.remove('is-label','is-link'); return; }
         const lab = e.target.closest('[data-cursor]'); const link = e.target.closest('a,button,label,input,[role="tab"]');
         if (lab) { label.textContent = lab.dataset.cursor; c.classList.add('is-label'); c.classList.remove('is-link'); }
         else { c.classList.remove('is-label'); c.classList.toggle('is-link', !!link); }

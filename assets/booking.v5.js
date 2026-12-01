@@ -47,9 +47,12 @@
 
   const destBoxes = [...document.querySelectorAll('#destSelections input')];
   function syncDestinations(){
-    destBoxes.forEach(b => { b.checked = state.destinations.includes(b.value); b.disabled = false; });
-    $('destHelp').textContent = T('Select your preferred sites');
-    $('destHint').textContent = T('These are preferences, not a fixed itinerary. Multiple outings take place across your stay. Hasher confirms destinations and dates.');
+    const max = packageCounts[state.type];
+    if (state.destinations.length > max) state.destinations = state.destinations.slice(-max);
+    const full = state.destinations.length >= max && max > 1;
+    destBoxes.forEach(b => { b.checked = state.destinations.includes(b.value); b.disabled = full && !b.checked; });
+    $('destHelp').textContent = 'Select ' + (max === 1 ? 'one destination' : 'up to ' + max + ' destinations') + ' (' + state.destinations.length + ' of ' + max + ')';
+    $('destHint').textContent = 'Your package includes ' + max + ' outing' + (max > 1 ? 's' : '') + ', so you can choose ' + (max === 1 ? 'one destination' : 'up to ' + max) + '. Hasher confirms the final itinerary and dates with you.';
   }
   function setType(t){
     if (!packageCounts[t]) return;
@@ -59,14 +62,16 @@
   }
   document.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', () => setType(r.value)));
   destBoxes.forEach(box => box.addEventListener('change', () => {
-    state.destinations = destBoxes.filter(b => b.checked).map(b => b.value);
+    const max = packageCounts[state.type];
+    if (box.checked) { state.destinations = state.destinations.concat(box.value).slice(-max); }
+    else state.destinations = state.destinations.filter(v => v !== box.value);
     syncDestinations(); renderSummary();
   }));
 
   const gCount = $('gCount'), gMinus = $('gMinus'), gPlus = $('gPlus'), gNote = $('gNote');
   function renderGuests(){
     gCount.textContent = state.guests; gMinus.disabled = state.guests <= 1; gPlus.disabled = state.guests >= 4;
-    gNote.textContent = state.guests === 1 ? T('solo guest — welcome') : state.guests === 4 ? T('guests (maximum)') : T('guests');
+    gNote.textContent = state.guests === 1 ? T('solo guest') : state.guests === 4 ? T('guests (maximum)') : T('guests');
   }
   gMinus.addEventListener('click', () => { state.guests = Math.max(1, state.guests - 1); renderGuests(); renderSummary(); });
   gPlus.addEventListener('click', () => { state.guests = Math.min(4, state.guests + 1); renderGuests(); renderSummary(); });
@@ -80,6 +85,7 @@
     $('sGuests').textContent = guestsLabel(state.guests);
     $('sAddons').textContent = activities.value.trim() ? T('Quote requested') : T('None requested');
     const solo = state.guests === 1;
+    const sn = $('soloNote'); if (sn) sn.hidden = !solo;
     $('typeHelp').textContent = solo ? T('Solo traveller') : T('Per private group · 2–4 guests');
     document.querySelectorAll('[data-choice-price]').forEach(el => {
       const k = el.dataset.choicePrice;
