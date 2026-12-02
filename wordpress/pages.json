@@ -1,0 +1,42 @@
+{
+ "home": {
+  "title": "Home",
+  "file": "home.html",
+  "desc": "Along with Hasher Maktoum: private cultural tours of Abu Dhabi with your personal guide. One private group per day, up to four guests. Explore one, two or three of Abu Dhabi\u2019s cultural destinations with per-group pricing and optional activities."
+ },
+ "packages": {
+  "title": "Packages",
+  "file": "packages.html",
+  "desc": "One, two or three private cultural outings in Abu Dhabi with Hasher Maktoum. Per-group pricing for 2\u20134 guests, solo bookings available."
+ },
+ "book": {
+  "title": "Book Now",
+  "file": "book.html",
+  "desc": "Plan your private cultural outings in Abu Dhabi with Hasher Maktoum. Choose your date, number of outings and preferred destinations. Booking preview only; nothing is sent or charged."
+ },
+ "contact": {
+  "title": "Contact",
+  "file": "contact.html",
+  "desc": "Contact Hasher Maktoum, private cultural tour guide in Abu Dhabi. Send a message, call, email or reach out on WhatsApp."
+ },
+ "privacy-policy": {
+  "title": "Privacy Policy",
+  "file": "privacy-policy.html",
+  "desc": "Cancellation, refund and rescheduling policy for private cultural tours with Hasher Maktoum in Abu Dhabi."
+ },
+ "sheikh-zayed-grand-mosque": {
+  "title": "Sheikh Zayed Grand Mosque",
+  "file": "sheikh-zayed-grand-mosque.html",
+  "desc": "Sheikh Zayed Grand Mosque in Abu Dhabi: a private cultural visit with Hasher Maktoum, exploring the domes, arcades, craftsmanship and stories of the landmark."
+ },
+ "qasr-al-watan": {
+  "title": "Qasr Al Watan",
+  "file": "qasr-al-watan.html",
+  "desc": "Qasr Al Watan in Abu Dhabi: a private cultural visit with Hasher Maktoum through the Great Hall, House of Knowledge and the palace\u2019s stories."
+ },
+ "founders-memorial": {
+  "title": "The Founder's Memorial",
+  "file": "founders-memorial.html",
+  "desc": "The Founder\u2019s Memorial in Abu Dhabi: a private cultural visit with Hasher Maktoum to The Constellation, the gardens and the story of Sheikh Zayed."
+ }
+}
